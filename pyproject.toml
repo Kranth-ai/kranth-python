@@ -5,7 +5,7 @@ description     = "Stress-test ideas with hundreds of AI personas. Adversarial m
 readme          = "README.md"
 requires-python = ">=3.10"
 license         = { text = "Apache-2.0" }
-authors         = [{ name = "Vylth", email = "support@kranth.com" }]
+authors         = [{ name = "Kranth", email = "support@kranth.com" }]
 keywords        = ["kranth", "personas", "ai", "synthetic-audience", "simulation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -24,8 +24,8 @@ dependencies = [
 
 [project.urls]
 Homepage   = "https://kranth.com"
-Source     = "https://github.com/VYLTH/kranth/tree/main/sdks/python"
-Issues     = "https://github.com/VYLTH/kranth/issues"
+Source     = "https://github.com/VYLTH/kranth-python"
+Issues     = "https://github.com/VYLTH/kranth-python/issues"
 
 [build-system]
 requires      = ["hatchling"]
