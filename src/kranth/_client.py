@@ -153,11 +153,14 @@ class _Sims:
         kinds are `sim.complete` and `sim.failed` — the iterator naturally
         ends when the server closes the stream.
         """
+        token_resp = self._p._request("POST", f"/v1/sims/{sim_id}/stream-token")
+        token = token_resp["token"]
         url = f"{self._p.base_url}/v1/sims/{sim_id}/events"
         with self._p._http.stream(
             "GET",
             url,
-            headers={**build_headers(self._p.api_key), "accept": "text/event-stream"},
+            params={"token": token},
+            headers={"accept": "text/event-stream"},
         ) as resp:
             raise_for_status(resp)
             buf: list[str] = []

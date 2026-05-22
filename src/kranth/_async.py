@@ -136,11 +136,14 @@ class _AsyncSims:
         return await self._p._request("GET", f"/v1/sims/{sim_id}/export")
 
     async def stream(self, sim_id: str) -> AsyncIterator[SimEvent]:
+        token_resp = await self._p._request("POST", f"/v1/sims/{sim_id}/stream-token")
+        token = token_resp["token"]
         url = f"{self._p.base_url}/v1/sims/{sim_id}/events"
         async with self._p._http.stream(
             "GET",
             url,
-            headers={**build_headers(self._p.api_key), "accept": "text/event-stream"},
+            params={"token": token},
+            headers={"accept": "text/event-stream"},
         ) as resp:
             raise_for_status(resp)
             buf: list[str] = []
